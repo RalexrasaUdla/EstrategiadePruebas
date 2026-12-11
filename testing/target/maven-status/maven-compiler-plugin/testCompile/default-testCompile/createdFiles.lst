@@ -1,0 +1,4 @@
+com\example\testing\TestingApplicationTests.class
+com\example\testing\TestcontainersConfiguration.class
+com\example\testing\TestTestingApplication.class
+com\example\testing\commission\CommissionServiceTest.class

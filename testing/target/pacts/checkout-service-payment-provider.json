@@ -1,0 +1,112 @@
+{
+  "consumer": {
+    "name": "checkout-service"
+  },
+  "interactions": [
+    {
+      "description": "a request to authorize a payment",
+      "key": "4b8d4efb",
+      "pending": false,
+      "providerStates": [
+        {
+          "name": "card token tok_visa_4242 has sufficient funds"
+        }
+      ],
+      "request": {
+        "body": {
+          "content": {
+            "amount": 150.0,
+            "cardToken": "tok_visa_4242",
+            "currency": "USD"
+          },
+          "contentType": "application/json",
+          "encoded": false
+        },
+        "headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "matchingRules": {
+          "body": {
+            "$.amount": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "decimal"
+                }
+              ]
+            },
+            "$.cardToken": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.currency": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            }
+          }
+        },
+        "method": "POST",
+        "path": "/payments/authorize"
+      },
+      "response": {
+        "body": {
+          "content": {
+            "authorizationId": "e2490de5-5bd3-43d5-b7c4-526e33f71304",
+            "status": "AUTHORIZED"
+          },
+          "contentType": "application/json",
+          "encoded": false
+        },
+        "generators": {
+          "body": {
+            "$.authorizationId": {
+              "type": "Uuid"
+            }
+          }
+        },
+        "headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "matchingRules": {
+          "body": {
+            "$.authorizationId": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "regex",
+                  "regex": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+                }
+              ]
+            }
+          }
+        },
+        "status": 200
+      },
+      "transport": "http",
+      "type": "Synchronous/HTTP"
+    }
+  ],
+  "metadata": {
+    "pact-jvm": {
+      "version": "4.6.16"
+    },
+    "pactSpecification": {
+      "version": "4.0"
+    }
+  },
+  "provider": {
+    "name": "payment-provider"
+  }
+}
